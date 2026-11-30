@@ -65,6 +65,9 @@ tr.ev td{background:#FFF4E5}
 .svg-c svg{max-width:100%;height:auto}
 .date{display:flex;justify-content:space-between;font-size:.88rem;padding:5px 0;border-bottom:1px solid #EEF1F5}
 .date:last-child{border-bottom:0}
+.bottoni{display:flex;gap:8px;margin-bottom:12px}
+.bottoni .btn{flex:1}
+.btn.bianco{background:#fff;color:var(--notte);border:1.5px solid var(--linea)}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--arancio);color:#fff;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:600;font-size:1rem;text-decoration:none}
 /* business plan */
 .bp td{white-space:normal}
@@ -75,7 +78,7 @@ tr.ev td{background:#FFF4E5}
 </style>
 </head>
 <body>
-<header><img src="logo.png" alt="Immobiltrade" id="logo"><div class="tit" id="tit"></div><button id="indietro" hidden>‹ Indietro</button></header>
+<header><button id="indietro" hidden>‹ Indietro</button><img src="logo.png" alt="Immobiltrade" id="logo"><div class="tit" id="tit"></div></header>
 <main id="main"><div class="vuoto">Carico…</div></main>
 <script>
 "use strict";
@@ -154,7 +157,8 @@ function scheda(o) {
     ${tabella(["", "Edilenergetica<br>senza ricarico", `Immobiltrade<br>+ ${c.ric}%`, "Rispetto<br>budget"], c.righe, 2)}
     ${c.effetto ? `<div class="nota">${c.effetto}</div>` : ""}</div>`;
   const date = o.date.length ? `<div class="box"><h2>Date</h2>${o.date.map(([t, d]) => `<div class="date"><span>${t}</span><b>${esc(d)}</b></div>`).join("")}</div>` : "";
-  const bp = o.bp ? `<a class="btn" href="#op=${o.id}&bp">Vedi il business plan</a>` : "";
+  const bp = (o.bp ? `<a class="btn" href="#op=${o.id}&bp">Business plan</a>` : "")
+    + (o.brochure ? `<a class="btn bianco" href="${FONTE + o.brochure}" target="_blank" rel="noopener">Brochure</a>` : "");
   $("#main").innerHTML = `${foto}
     <h1>${esc(o.nome)}</h1>
     <div><span class="badge">${esc(o.stato || "Senza stato")}</span><span class="info">${esc(o.info)}</span></div>
@@ -163,7 +167,7 @@ function scheda(o) {
     <div class="box"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>A che punto siamo</b>
       <span><b style="color:#EE8524">${o.pct}%</b> <span class="info">· ${o.fatto} su 400</span></span></div>
       <div class="blocchi">${blocchi}</div></div>
-    ${bp ? `<div style="margin-bottom:12px">${bp}</div>` : ""}
+    ${bp ? `<div class="bottoni">${bp}</div>` : ""}
     ${op}${cant}${date}
     <div class="agg">Aggiornato il ${quando(D.aggiornato)} · solo lettura</div>`;
 }
