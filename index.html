@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F1B2D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Immobiltrade">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icona-180.png">
+<title>Immobiltrade</title>
+<!-- Eric 30/11/2026: versione per il telefono della piattaforma, SOLO LETTURA. I dati li prepara mobile.py
+     (stessi calcoli della piattaforma): qui si mostrano e basta, per essere veloci. -->
+<style>
+:root{--notte:#0F1B2D;--blu:#1E4E8C;--azzurro:#1794D4;--arancio:#EE8524;--sfondo:#F4F6F9;--testo:#1B2433;--grigio:#6B778A;--linea:#E4E8EF}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--sfondo);color:var(--testo);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:var(--notte);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px;min-height:52px}
+header img{height:26px}
+header .tit{font-weight:700;font-size:1rem;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;padding:7px 12px;font:inherit;font-size:.9rem}
+main{padding:14px 14px calc(30px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+.box{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:14px;margin-bottom:12px}
+.agg{font-size:.78rem;color:var(--grigio);text-align:center;margin:4px 0 12px}
+h2{font-size:1.05rem;margin:0 0 10px}
+/* elenco */
+.riga{display:block;padding:10px 4px;border-bottom:1px solid #EEF1F5;text-decoration:none;color:inherit}
+.riga:last-child{border-bottom:0}
+.riga:active{background:#F6F8FB}
+.riga .n{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:.95rem}
+.riga .n span:last-child{color:var(--grigio);font-weight:500;font-size:.85rem}
+.riga .s{font-size:.78rem;color:var(--grigio);margin:1px 0 6px}
+.barra{position:relative;height:10px;background:#EDF0F4;border-radius:6px}
+.barra span{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.barra i{position:absolute;top:-4px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid;transform:translateX(-50%)}
+/* scheda */
+.foto{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;background:linear-gradient(135deg,rgba(238,133,36,.25),rgba(47,106,158,.25))}
+h1{font-size:1.45rem;margin:12px 0 4px;line-height:1.2}
+.badge{display:inline-block;background:#FFF1E3;color:#B85E10;font-weight:600;font-size:.75rem;padding:2px 9px;border-radius:999px;margin-right:6px}
+.info{font-size:.85rem;color:var(--grigio)}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.kpi div{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:10px 12px}
+.kpi span{display:block;font-size:.75rem;color:var(--grigio)}
+.kpi b{font-size:1.12rem}
+.blocchi{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.blocchi .b{height:10px;border-radius:6px;background:#E6EAF0;overflow:hidden}
+.blocchi .b div{height:100%}
+.blocchi .l{font-size:.7rem;font-weight:600;margin-top:4px;line-height:1.15}
+.blocchi .t{font-size:.68rem;color:var(--grigio)}
+.tb{border-left:5px solid;padding:1px 0 1px 10px;margin-bottom:10px}
+.tb b{font-size:.98rem;letter-spacing:.04em}
+.tb div{font-size:.78rem;color:var(--grigio)}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px;margin-top:4px}
+.pr{display:flex;justify-content:center;gap:22px;text-align:center;margin:2px 0 8px}
+.pr span{font-size:.74rem;color:var(--grigio)}
+.pr b{display:block;font-size:1.25rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:.68rem;font-weight:600;color:var(--grigio);text-align:right;padding:4px 4px;border-bottom:1.5px solid #C9D2DE;line-height:1.15}
+td{text-align:right;padding:7px 4px;border-bottom:1px solid #EEF1F5;font-size:.86rem;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+tr.ev td{background:#FFF4E5}
+.pic{font-size:.7rem;color:var(--grigio);font-weight:400}
+.nota{font-size:.76rem;color:var(--grigio);margin-top:6px}
+.svg-c{display:flex;justify-content:center}
+.svg-c svg{max-width:100%;height:auto}
+.date{display:flex;justify-content:space-between;font-size:.88rem;padding:5px 0;border-bottom:1px solid #EEF1F5}
+.date:last-child{border-bottom:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--arancio);color:#fff;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:600;font-size:1rem;text-decoration:none}
+/* business plan */
+.bp td{white-space:normal}
+.bp td:last-child{white-space:nowrap;vertical-align:top}
+.bp .come{display:block;font-size:.7rem;color:var(--grigio)}
+.bp tr.tot td{font-weight:700;background:#F6F8FB}
+.vuoto{color:var(--grigio);text-align:center;padding:30px 10px}
+</style>
+</head>
+<body>
+<header><img src="logo.png" alt="Immobiltrade" id="logo"><div class="tit" id="tit"></div><button id="indietro" hidden>‹ Indietro</button></header>
+<main id="main"><div class="vuoto">Carico…</div></main>
+<script>
+"use strict";
+// Da dove arrivano i dati: il link ha il codice segreto (?k=…), che resta salvato nel telefono (così funziona anche
+// l'icona sulla schermata Home). Senza codice, sul Mac, la cartella dati/ dell'anteprima.
+const SUPABASE = "https://miyheufkwfdrlzgqglyk.supabase.co/storage/v1/object/public/mobile/";
+let K = new URLSearchParams(location.search).get("k");
+try { if (K) localStorage.setItem("immo-k", K); else K = localStorage.getItem("immo-k"); } catch (e) {}
+const LOCALE = ["localhost", "127.0.0.1"].includes(location.hostname) && !K;
+const FONTE = LOCALE ? "dati/" : SUPABASE + encodeURIComponent(K || "") + "/";
+let D = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function quando(iso) {
+  const d = new Date(iso);
+  return d.toLocaleDateString("it-IT", {day: "numeric", month: "long"}) + " alle " + d.toLocaleTimeString("it-IT", {hour: "2-digit", minute: "2-digit"});
+}
+
+function elenco() {
+  $("#tit").textContent = "";
+  $("#indietro").hidden = true;
+  $("#logo").hidden = false;
+  const righe = D.operazioni.map(o => `
+    <a class="riga" href="#op=${o.id}">
+      <div class="n"><span style="color:${o.colore}">${esc(o.nome)}</span><span>${o.pct}%</span></div>
+      <div class="s">${esc(o.stato)}${o.blocchi ? " · " + esc(dove(o)) : ""}</div>
+      <div class="barra"><span style="width:${o.pct}%;background:${o.colore}"></span><i style="left:${Math.max(o.pct, 2)}%;border-color:${o.colore}"></i></div>
+    </a>`).join("");
+  $("#main").innerHTML = `<div class="box"><h2>A che punto sono le operazioni</h2>${righe}</div>
+    <div class="agg">Aggiornato il ${quando(D.aggiornato)} · solo lettura</div>`;
+  window.scrollTo(0, 0);
+}
+
+function dove(o) {
+  const b = o.blocchi.find(x => x.v < 100);
+  return b ? `${b.n}: ${b.t}` : "Conclusa";
+}
+
+function tabella(intest, righe, evid) {
+  return `<table><tr>${intest.map(x => `<th>${x}</th>`).join("")}</tr>` +
+    righe.map((r, j) => `<tr${j === evid ? ' class="ev"' : ""}>${r.map(x => `<td>${x}</td>`).join("")}</tr>`).join("") + "</table>";
+}
+
+function scheda(o) {
+  $("#tit").textContent = o.nome;
+  $("#indietro").hidden = false;
+  $("#logo").hidden = true;
+  const foto = o.foto ? `<img class="foto" src="${FONTE + o.foto}" alt="">` : `<div class="foto"></div>`;
+  const kpi = o.kpi.map(([e, v]) => `<div><span>${e}</span><b>${esc(v)}</b></div>`).join("");
+  const blocchi = o.blocchi.map(b => {
+    const col = b.v >= 100 ? "#1794D4" : "#EE8524";
+    return `<div><div class="b"><div style="width:${b.v}%;background:${col}"></div></div>
+      <div class="l">${esc(b.n)}</div><div class="t">${esc(b.t)}</div></div>`;
+  }).join("");
+  let op = "";
+  if (o.operazione) {
+    const x = o.operazione;
+    op = `<div class="box"><div class="tb" style="border-color:#1E4E8C"><b style="color:#1E4E8C">L'OPERAZIONE</b>
+        <div>Il conto di Immobiltrade: quanto incassa, quanto spende, quanto guadagna</div></div>
+      <div class="svg-c">${x.lancetta}</div>
+      <div class="pr"><div><span>P · previsto</span><b style="color:${x.p_col}">${x.p}</b></div>
+        <div><span style="color:#EE8524;font-weight:700">R · oggi</span><b style="color:${x.r_col};font-size:1.45rem">${x.r}</b></div></div>
+      ${tabella(["", "Previsto<br>BP", "Oggi<br>reale", "Diff."], x.righe, 2)}
+      <div class="nota">${x.nota}</div></div>`;
+  } else {
+    op = `<div class="box"><div class="tb" style="border-color:#1E4E8C"><b style="color:#1E4E8C">L'OPERAZIONE</b></div>
+      <div style="color:#C53030;font-weight:600">Manca il business plan collegato</div></div>`;
+  }
+  const c = o.cantiere;
+  const pill = c.pill ? `<br><span class="pill" style="background:${c.pill[0]}1A;color:${c.pill[0]}">${esc(c.pill[1])}</span>` : "";
+  const cant = `<div class="box"><div class="tb" style="border-color:#EE8524"><b style="color:#EE8524">IL CANTIERE</b>
+      <div>Solo i lavori: quanto costano rispetto al budget del business plan</div>${pill}</div>
+    ${c.vuoto ? `<div class="nota">Nessun computo ancora.</div>` : `<div class="svg-c">${c.barra}</div>
+      <div class="nota" style="text-align:center;margin:0 0 8px"><b style="color:#1E4E8C">C</b> = computo · <b style="color:#0F1B2D">R</b> = totale attuale</div>`}
+    ${tabella(["", "Edilenergetica<br>senza ricarico", `Immobiltrade<br>+ ${c.ric}%`, "Rispetto<br>budget"], c.righe, 2)}
+    ${c.effetto ? `<div class="nota">${c.effetto}</div>` : ""}</div>`;
+  const date = o.date.length ? `<div class="box"><h2>Date</h2>${o.date.map(([t, d]) => `<div class="date"><span>${t}</span><b>${esc(d)}</b></div>`).join("")}</div>` : "";
+  const bp = o.bp ? `<a class="btn" href="#op=${o.id}&bp">Vedi il business plan</a>` : "";
+  $("#main").innerHTML = `${foto}
+    <h1>${esc(o.nome)}</h1>
+    <div><span class="badge">${esc(o.stato || "Senza stato")}</span><span class="info">${esc(o.info)}</span></div>
+    ${o.numeri ? `<div class="info" style="margin-top:2px">${esc(o.numeri)}</div>` : ""}
+    <div class="kpi">${kpi}</div>
+    <div class="box"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>A che punto siamo</b>
+      <span><b style="color:#EE8524">${o.pct}%</b> <span class="info">· ${o.fatto} su 400</span></span></div>
+      <div class="blocchi">${blocchi}</div></div>
+    ${bp ? `<div style="margin-bottom:12px">${bp}</div>` : ""}
+    ${op}${cant}${date}
+    <div class="agg">Aggiornato il ${quando(D.aggiornato)} · solo lettura</div>`;
+}
+
+function businessPlan(o) {
+  $("#tit").textContent = "Business plan · " + o.nome;
+  $("#indietro").hidden = false;
+  $("#logo").hidden = true;
+  const righe = o.bp.righe.map(([voce, imp, tot, come]) =>
+    `<tr${tot ? ' class="tot"' : ""}><td>${esc(voce)}${come ? `<span class="come">${esc(come)}</span>` : ""}</td><td>${esc(imp)}</td></tr>`).join("");
+  $("#main").innerHTML = `<div class="box"><h2>${esc(o.nome)}</h2>
+    ${o.bp.titolo ? `<div class="nota" style="margin:-6px 0 10px">Dal business plan «${esc(o.bp.titolo)}» (previsto)</div>` : ""}
+    <table class="bp">${righe}</table></div>
+    <div class="agg">Per modificarlo serve la piattaforma dal computer.</div>`;
+}
+
+function mostra() {
+  if (!D) return;
+  const h = location.hash.slice(1);
+  const m = h.match(/op=([\w-]+)/);
+  const o = m && D.operazioni.find(x => x.id === m[1]);
+  if (!o) return elenco();
+  if (/&bp/.test(h) && o.bp) businessPlan(o); else scheda(o);
+  window.scrollTo(0, 0);
+}
+
+$("#indietro").onclick = () => history.length > 1 ? history.back() : (location.hash = "");
+window.addEventListener("hashchange", mostra);
+if (!LOCALE && !K) {
+  $("#main").innerHTML = `<div class="vuoto">Apri il link completo che ti è stato mandato (con il codice).</div>`;
+} else {
+  fetch(FONTE + "dati.json", {cache: "no-cache"}).then(r => { if (!r.ok) throw r; return r.json(); }).then(d => { D = d; mostra(); })
+    .catch(() => { $("#main").innerHTML = `<div class="vuoto">Non riesco a leggere i dati: controlla la connessione o il link.</div>`; });
+}
+// funziona anche senza rete: il service worker tiene la pagina e gli ultimi dati letti
+if ("serviceWorker" in navigator && !LOCALE) navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>
