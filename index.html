@@ -199,7 +199,7 @@ window.addEventListener("hashchange", mostra);
 if (!LOCALE && !K) {
   $("#main").innerHTML = `<div class="vuoto">Apri il link completo che ti è stato mandato (con il codice).</div>`;
 } else {
-  fetch(FONTE + "dati.json", {cache: "no-cache"}).then(r => { if (!r.ok) throw r; return r.json(); }).then(d => { D = d; mostra(); })
+  fetch(FONTE + "dati.json?t=" + Date.now(), {cache: "no-cache"}).then(r => { if (!r.ok) throw r; return r.json(); }).then(d => { D = d; mostra(); })
     .catch(() => { $("#main").innerHTML = `<div class="vuoto">Non riesco a leggere i dati: controlla la connessione o il link.</div>`; });
 }
 // funziona anche senza rete: il service worker tiene la pagina e gli ultimi dati letti
