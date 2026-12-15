@@ -54,6 +54,19 @@ h1{font-size:1.45rem;margin:12px 0 4px;line-height:1.2}
 .pr{display:flex;justify-content:center;gap:22px;text-align:center;margin:2px 0 8px}
 .pr span{font-size:.74rem;color:var(--grigio)}
 .pr b{display:block;font-size:1.25rem}
+/* vendite */
+.ven{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:6px}
+.ven div{border:1.5px solid #6B778A40;border-radius:10px;padding:7px 8px;background:#fff;min-width:0}
+.ven .venduto{background:#E8F5E9;border-color:#2E7D3255}
+.ven .rogitato{background:#C8E6C9;border:2.5px solid #1B5E20}
+.ven b{display:block;font-size:.84rem;line-height:1.15}
+.ven i{display:block;font-style:normal;font-size:.72rem;color:var(--grigio);min-height:1em}
+.ven em{display:block;font-style:normal;font-weight:800;font-size:.7rem;letter-spacing:.04em;margin-top:3px}
+.ven small{display:block;font-size:.72rem;color:var(--grigio);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ven-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.72rem;color:var(--grigio);margin-top:8px}
+.ven-leg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1.5px solid #6B778A55;background:#fff}
+.ven-leg .v::before{background:#E8F5E9;border-color:#2E7D3255}
+.ven-leg .r::before{background:#C8E6C9;border:2px solid #1B5E20}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th{font-size:.68rem;font-weight:600;color:var(--grigio);text-align:right;padding:4px 4px;border-bottom:1.5px solid #C9D2DE;line-height:1.15}
 td{text-align:right;padding:7px 4px;border-bottom:1px solid #EEF1F5;font-size:.86rem;white-space:nowrap}
@@ -156,6 +169,14 @@ function scheda(o) {
       <div class="nota" style="text-align:center;margin:0 0 8px"><b style="color:#1E4E8C">C</b> = computo · <b style="color:#0F1B2D">R</b> = totale attuale</div>`}
     ${tabella(["", "Edilenergetica<br>senza ricarico", `Immobiltrade<br>+ ${c.ric}%`, "Rispetto<br>budget"], c.righe, 2)}
     ${c.effetto ? `<div class="nota">${c.effetto}</div>` : ""}</div>`;
+  const v = o.vendite;
+  const scritte = {libero: ["da vendere", "#6B778A"], venduto: ["VENDUTO", "#2E7D32"], rogitato: ["ROGITATO", "#1B5E20"]};
+  const vend = !v ? "" : `<div class="box"><div class="tb" style="border-color:#2E7D32"><b style="color:#2E7D32">LE VENDITE</b>
+      <div><b style="font-size:.85rem;letter-spacing:0;color:#2E7D32">${v.vendute} venduti</b> su ${v.caselle.length}${v.rogitate ? ` (${v.rogitate} rogitati)` : ""}${v.da_compilare ? " · elenco da compilare" : ""}</div></div>
+    ${(v.venduto || v.da_vendere) ? `<div class="kpi" style="margin:0 0 10px">${v.venduto ? `<div><span>Venduto finora</span><b>${esc(v.venduto)}</b></div>` : ""}${v.medio_mq ? `<div><span>Prezzo medio</span><b>${esc(v.medio_mq)}</b></div>` : ""}${v.da_vendere ? `<div><span>Ancora da vendere (stima)</span><b>${esc(v.da_vendere)}</b></div>` : ""}</div>` : ""}
+    <div class="ven">${v.caselle.map(c => `<div class="${c.s}"><b>${esc(c.n)}</b><i>${esc(c.i)}</i>
+      <em style="color:${scritte[c.s][1]}">${scritte[c.s][0]}</em>${c.p ? `<small>${esc(c.p)}</small>` : ""}${c.a ? `<small style="color:var(--testo)">${esc(c.a)}</small>` : ""}</div>`).join("")}</div>
+    <div class="ven-leg"><span>Da vendere</span><span class="v">Proposta o preliminare</span><span class="r">Rogitato</span></div></div>`;
   const date = o.date.length ? `<div class="box"><h2>Date</h2>${o.date.map(([t, d]) => `<div class="date"><span>${t}</span><b>${esc(d)}</b></div>`).join("")}</div>` : "";
   const bp = (o.bp ? `<a class="btn" href="#op=${o.id}&bp">Business plan</a>` : "")
     + (o.brochure ? `<a class="btn bianco" href="${FONTE + o.brochure}" target="_blank" rel="noopener">Brochure</a>` : "");
@@ -168,7 +189,7 @@ function scheda(o) {
       <span><b style="color:#EE8524">${o.pct}%</b> <span class="info">· ${o.fatto} su 400</span></span></div>
       <div class="blocchi">${blocchi}</div></div>
     ${bp ? `<div class="bottoni">${bp}</div>` : ""}
-    ${op}${cant}${date}
+    ${op}${cant}${date}${vend}
     <div class="agg">Aggiornato il ${quando(D.aggiornato)} · solo lettura</div>`;
 }
 

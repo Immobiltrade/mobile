@@ -1,5 +1,5 @@
 // Versione mobile Immobiltrade. A ogni modifica della pagina alzare CACHE (se no i telefoni tengono la copia vecchia).
-const CACHE = "mobile-v4";
+const CACHE = "mobile-v5";
 const BASE = ["./", "index.html", "logo.png", "manifest.webmanifest", "icona-180.png", "icona-192.png", "icona-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
